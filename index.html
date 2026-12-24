@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You earned this</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center;background:#2b1b5a;color:#fff8e7;font-family:Fredoka,system-ui,sans-serif;overflow:hidden}
+main{max-width:380px;width:100%}
+h1{font-size:2rem;line-height:1.15;font-weight:600}
+p{margin:12px 0 0;font-size:1.1rem;color:#d9ccff}
+svg{width:200px;height:200px;margin:24px auto;display:block;filter:drop-shadow(0 0 24px #ffc83d88)}
+.pop{animation:pop .9s cubic-bezier(.2,1.7,.4,1) both}
+.wiggle{animation:wiggle 2s ease-in-out infinite}
+@keyframes pop{from{transform:scale(0) rotate(-200deg)}to{transform:none}}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-8px)}}
+button{font:600 1.1rem Fredoka,system-ui,sans-serif;background:#ff6b9d;color:#2b1b5a;border:0;border-radius:40px;padding:14px 28px;margin-top:22px;cursor:pointer;box-shadow:0 5px 0 #b83b6a}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #b83b6a}
+i{position:fixed;top:-20px;width:9px;height:15px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.pop,.wiggle{animation:none}i{display:none}}
+</style>
+</head>
+<body>
+<main aria-live="polite">
+<h1 id="h">Breaking news</h1>
+<div id="art"></div>
+<p id="t">Someone went a whole 24 hours without roasting me.</p>
+<button id="b">Claim your prize</button>
+</main>
+<script>
+const star='<svg class="pop" viewBox="0 0 100 100" role="img" aria-label="Gold star"><path d="M50 5l13 28 31 4-23 21 6 31-27-15-27 15 6-31L6 37l31-4z" fill="#ffc83d" stroke="#fff0a8" stroke-width="3" stroke-linejoin="round"/><circle cx="41" cy="48" r="3.5" fill="#2b1b5a"/><path d="M54 48q5-5 9 0M40 58q10 10 21 0" fill="none" stroke="#2b1b5a" stroke-width="3" stroke-linecap="round"/></svg>';
+const cup='<svg class="pop" viewBox="0 0 100 100" role="img" aria-label="Trophy"><path d="M28 20H12q0 26 24 28M72 20h16q0 26-24 28" fill="none" stroke="#ffc83d" stroke-width="6"/><path d="M26 12h48v22c0 34-48 34-48 0zM45 57h10v17H45zM32 73h36v8H32z" fill="#ffc83d"/><rect x="27" y="81" width="46" height="12" rx="3" fill="#ff6b9d"/><path d="M36 18v18q1 9 7 13" stroke="#fff0a8" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+const steps=[
+["A gold star for you",star,"For outstanding restraint. I know it wasn’t easy.","Wait, I said both"],
+["And the trophy",cup,"World champion of being nice to me (one day only).","Accept award"],
+["Acceptance speech time",cup,"Warning: this award expires the second you roast me again.","Replay"]];
+let n=0;
+const $=id=>document.getElementById(id);
+function confetti(){for(let k=0;k<70;k++){const c=document.createElement('i');c.style.cssText=`left:${Math.random()*100}vw;background:${['#ffc83d','#ff6b9d','#6ee7d8','#fff8e7'][k%4]};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s`;document.body.append(c);setTimeout(()=>c.remove(),5000)}}
+const first=$('t').textContent;
+$('b').onclick=()=>{
+if(n===steps.length){n=0;$('h').textContent='Breaking news';$('art').innerHTML='';$('t').textContent=first;$('b').textContent='Claim your prize';return}
+const [h,a,t,b]=steps[n++];
+$('h').textContent=h;$('art').innerHTML=a;$('t').textContent=t;$('b').textContent=b;
+if(n===3)$('art').firstChild.setAttribute('class','wiggle');
+confetti();
+};
+</script>
+</body>
+</html>
